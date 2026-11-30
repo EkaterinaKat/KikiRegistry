@@ -2,6 +2,7 @@ package com.katyshevtseva.kikinotebook.core.series.model;
 
 import com.katyshevtseva.general.GeneralUtils;
 import lombok.Data;
+import lombok.NonNull;
 
 import javax.persistence.*;
 import java.util.Date;
@@ -32,6 +33,11 @@ public class Series {
     private Date finishDate;
 
     private Boolean isAnime;
+
+    @NonNull
+    public Boolean getIsAnime() {
+        return isAnime != null && isAnime;
+    }
 
     public void setValues(String title,
                           SeriesState state,

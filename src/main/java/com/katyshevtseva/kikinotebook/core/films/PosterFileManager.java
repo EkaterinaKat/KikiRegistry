@@ -11,7 +11,7 @@ import java.io.File;
 import java.util.Objects;
 
 public class PosterFileManager {
-    public static final String FILM_IMAGE_LOCATION = "D:\\onedrive\\central_image_storage\\films\\";
+    public static final String FILM_IMAGE_LOCATION = "E:\\onedrive\\central_image_storage\\films\\";
     private static final ImageContainerCache icc = ImageContainerCache.getInstance();
 
     public static ImageContainer getPoster(Film film) {

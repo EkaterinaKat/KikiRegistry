@@ -7,8 +7,8 @@ import com.katyshevtseva.kikinotebook.core.music.entity.Album;
 import java.io.File;
 
 public class AlbumImageUtils {
-    private static final String ALBUM_IMAGE_LOCATION = "D:\\onedrive\\central_image_storage\\albums\\";
-    private static final String ICON_LOCATION = "D:\\onedrive\\central_image_storage\\icons\\";
+    private static final String ALBUM_IMAGE_LOCATION = "E:\\onedrive\\central_image_storage\\albums\\";
+    private static final String ICON_LOCATION = "E:\\onedrive\\central_image_storage\\icons\\";
     private static final ImageContainerCache icc = ImageContainerCache.getInstance();
 
 

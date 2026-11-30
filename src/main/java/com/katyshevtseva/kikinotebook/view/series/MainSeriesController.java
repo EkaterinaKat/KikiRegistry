@@ -64,7 +64,9 @@ public class MainSeriesController implements SectionController {
         DcTextArea commentField = new DcTextArea(false, newSeries ? "" : series.getComment());
         DcDatePicker startDp = new DcDatePicker(false, newSeries ? null : series.getStartDate());
         DcDatePicker endDp = new DcDatePicker(false, newSeries ? null : series.getFinishDate());
-        DcCheckBox animeCheckBox = new DcCheckBox(false, "Anime");
+        DcCheckBox animeCheckBox = new DcCheckBox(
+                newSeries ? false :series.getIsAnime(),
+                "Anime");
 
         DialogConstructor.constructDialog(() -> {
             SeriesService.save(series, titleField.getValue(), stateDcComboBox.getValue(), gradeDcComboBox.getValue(),

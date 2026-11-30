@@ -7,7 +7,7 @@ import com.katyshevtseva.kikinotebook.core.films.model.Actor;
 import java.io.File;
 
 public class ActorFileManager {
-    public static final String ACTORS_IMAGE_LOCATION = "D:\\onedrive\\central_image_storage\\actors\\";
+    public static final String ACTORS_IMAGE_LOCATION = "E:\\onedrive\\central_image_storage\\actors\\";
     private static final ImageContainerCache icc = ImageContainerCache.getInstance();
 
     public static ImageContainer getActorPhoto(Actor actor) {
