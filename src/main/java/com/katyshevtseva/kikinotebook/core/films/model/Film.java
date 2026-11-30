@@ -4,6 +4,7 @@ import com.katyshevtseva.general.GeneralUtils;
 import com.katyshevtseva.hibernate.HasId;
 import com.katyshevtseva.kikinotebook.core.films.Service;
 import lombok.AllArgsConstructor;
+import org.hibernate.annotations.BatchSize;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -40,6 +41,7 @@ public class Film implements HasId {
     private FilmStatus status;
 
     @ElementCollection
+    @BatchSize(size = 100)
     @CollectionTable(name = "film_dates", joinColumns = @JoinColumn(name = "film_id"))
     @Column(name = "date_")
     @Temporal(TemporalType.DATE)
@@ -52,7 +54,8 @@ public class Film implements HasId {
     @Column(length = 2000)
     private String description;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.LAZY)
+    @BatchSize(size = 100)
     @JoinTable(name = "films_genres",
             joinColumns = @JoinColumn(name = "film_id"),
             inverseJoinColumns = @JoinColumn(name = "genre_id"))
@@ -73,7 +76,8 @@ public class Film implements HasId {
 
     private Integer numOfTrailers;
 
-    @OneToMany(mappedBy = "film", fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "film", fetch = FetchType.LAZY)
+    @BatchSize(size = 100)
     private Set<Role> roles;
 
     public String getTitleAndYear() {

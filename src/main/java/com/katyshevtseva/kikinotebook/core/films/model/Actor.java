@@ -2,6 +2,7 @@ package com.katyshevtseva.kikinotebook.core.films.model;
 
 import com.katyshevtseva.hibernate.HasId;
 import lombok.AllArgsConstructor;
+import org.hibernate.annotations.BatchSize;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -28,7 +29,8 @@ public class Actor implements HasId {
     @Transient
     private Boolean hasLoadedPhoto;
 
-    @OneToMany(mappedBy = "actor", fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "actor", fetch = FetchType.LAZY)
+    @BatchSize(size = 100)
     private Set<Role> roles;
 
     @Override

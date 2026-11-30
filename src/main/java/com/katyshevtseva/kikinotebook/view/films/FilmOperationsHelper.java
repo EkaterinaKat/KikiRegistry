@@ -14,6 +14,7 @@ import javafx.scene.layout.HBox;
 
 import java.util.Arrays;
 import java.util.Date;
+import java.util.function.BiConsumer;
 
 public class FilmOperationsHelper {
 
@@ -61,13 +62,19 @@ public class FilmOperationsHelper {
     }
 
     static void openWatchResultDialog(Film film, NoArgsKnob onUpdateDataListener) {
+        openWatchResultDialog((grade, date) -> {
+            StatusService.watched(film, grade, date);
+            onUpdateDataListener.execute();
+        });
+    }
+
+    static void openWatchResultDialog(BiConsumer<FilmGrade, Date> onConfirm) {
         DcComboBox<FilmGrade> gradeDcComboBox = new DcComboBox<>(
                 true, null, Arrays.asList(FilmGrade.values()));
         DcDatePicker datePicker = new DcDatePicker(true, new Date());
 
-        DialogConstructor.constructDialog(() -> {
-            StatusService.watched(film, gradeDcComboBox.getValue(), datePicker.getValue());
-            onUpdateDataListener.execute();
-        }, gradeDcComboBox, datePicker);
+        DialogConstructor.constructDialog(
+                () -> onConfirm.accept(gradeDcComboBox.getValue(), datePicker.getValue()),
+                gradeDcComboBox, datePicker);
     }
 }

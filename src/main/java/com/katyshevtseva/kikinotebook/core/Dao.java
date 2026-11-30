@@ -90,19 +90,21 @@ public class Dao {
         return films.isEmpty() ? null : films.get(0);
     }
 
-    public static List<Film> findFilms(FilmGrade grade, String searchString) {
+    /**
+     * Все фильмы, у которых есть оценка, одним запросом (с фильтром по названию/году, если задан).
+     */
+    public static List<Film> findGradedFilms(String searchString) {
         if (GeneralUtils.isEmpty(searchString)) {
-            return coreDao.find(Film.class, Restrictions.eq("grade", grade));
+            return coreDao.find(Film.class, Restrictions.isNotNull("grade"));
         }
 
         String sqlString = "select * from film " +
-                "where grade = :grade " +
+                "where grade is not null " +
                 "and (upper(title) like :search_string " +
                 "or CAST(year AS varchar) like :search_string ) ; ";
         return coreDao.findByQuery(session -> session.createSQLQuery(sqlString)
                 .addEntity(Film.class)
-                .setParameter("search_string", "%" + searchString.toUpperCase() + "%")
-                .setParameter("grade", grade.toString()));
+                .setParameter("search_string", "%" + searchString.toUpperCase() + "%"));
     }
 
 

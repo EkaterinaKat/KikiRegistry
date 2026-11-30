@@ -19,6 +19,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -101,8 +102,9 @@ public class ListsController implements SectionController {
     }
 
     private void updateContent() {
+        Map<FilmGrade, List<Film>> filmsByGrade = Service.getFilmsByGrade(searchTextField.getText());
         for (Map.Entry<FilmGrade, BlockGridController<Film>> entry : filmGridControllerMap.entrySet()) {
-            entry.getValue().setContent(Service.getFilms(entry.getKey(), searchTextField.getText()));
+            entry.getValue().setContent(filmsByGrade.getOrDefault(entry.getKey(), new ArrayList<>()));
         }
     }
 }

@@ -8,6 +8,7 @@ import com.katyshevtseva.fx.switchcontroller.SectionController;
 import com.katyshevtseva.general.GeneralUtils;
 import com.katyshevtseva.kikinotebook.core.films.FilmSearchService;
 import com.katyshevtseva.kikinotebook.core.films.ToWatchService;
+import com.katyshevtseva.kikinotebook.core.films.model.FilmGrade;
 import com.katyshevtseva.kikinotebook.core.films.web.model.FilmResponse;
 import com.katyshevtseva.kikinotebook.core.films.web.model.PosterResponse;
 import javafx.fxml.FXML;
@@ -22,6 +23,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
 
+import java.util.Date;
 import java.util.List;
 
 import static com.katyshevtseva.fx.FxUtils.getPaneWithHeight;
@@ -107,12 +109,25 @@ public class SearchController implements SectionController {
         item.setOnAction(event1 -> saveToWatchFilm(film));
         menu.getItems().add(item);
 
+        MenuItem watchedItem = new MenuItem("Watched");
+        watchedItem.setOnAction(event1 -> FilmOperationsHelper.openWatchResultDialog(
+                (grade, date) -> saveWatchedFilm(film, grade, date)));
+        menu.getItems().add(watchedItem);
+
         menu.show(node, event.getScreenX(), event.getScreenY());
     }
 
     private void saveToWatchFilm(FilmResponse film) {
         try {
             ToWatchService.saveToWatchFilm(film);
+        } catch (Exception e) {
+            new StandardDialogBuilder().setSize(700).openInfoDialog("Ашипка! " + e);
+        }
+    }
+
+    private void saveWatchedFilm(FilmResponse film, FilmGrade grade, Date date) {
+        try {
+            ToWatchService.saveWatchedFilm(film, grade, date);
         } catch (Exception e) {
             new StandardDialogBuilder().setSize(700).openInfoDialog("Ашипка! " + e);
         }

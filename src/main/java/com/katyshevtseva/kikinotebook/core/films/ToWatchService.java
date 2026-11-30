@@ -3,6 +3,8 @@ package com.katyshevtseva.kikinotebook.core.films;
 import com.katyshevtseva.kikinotebook.core.Dao;
 import com.katyshevtseva.kikinotebook.core.films.model.Film;
 import com.katyshevtseva.kikinotebook.core.films.model.FilmGenre;
+import com.katyshevtseva.kikinotebook.core.films.model.FilmGrade;
+import com.katyshevtseva.kikinotebook.core.films.model.FilmStatus;
 import com.katyshevtseva.kikinotebook.core.films.model.PosterState;
 import com.katyshevtseva.kikinotebook.core.films.model.Type;
 import com.katyshevtseva.kikinotebook.core.films.web.PosterLoader;
@@ -13,6 +15,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static com.katyshevtseva.kikinotebook.core.films.model.FilmStatus.TO_WATCH;
+import static com.katyshevtseva.kikinotebook.core.films.model.FilmStatus.WATCHED;
 
 public class ToWatchService {
 
@@ -29,31 +32,47 @@ public class ToWatchService {
         if (existing != null) {
             StatusService.wantToWatchFilm(existing);
         } else {
-            Set<FilmGenre> genres = convertResponseGenresToEntity(response.getGenres());
-            Film film = new Film(
-                    null,
-                    response.getId(),
-                    response.getPoster().getUrl(),
-                    response.getName(),
-                    response.getYear(),
-                    null,
-                    TO_WATCH,
-                    null,
-                    PosterState.NOT_LOADED,
-                    response.getDescription(),
-                    genres,
-                    response.getMovieLength(),
-                    new Date(),
-                    Type.getByResponseString(response.getType()),
-                    false,
-                    0,
-                    0,
-                    null
-            );
-            Film savedFilm = Dao.saveNewFilm(film);
-            PosterLoader.loadPosterBySavedUrl(savedFilm);
-            AdditionalInfoService.loadAdditionalInfo(film);
+            saveNewFilm(response, TO_WATCH, null, null, new Date());
         }
+    }
+
+    public static void saveWatchedFilm(FilmResponse response, FilmGrade grade, Date date) throws Exception {
+        Film existing = Dao.findFilmByKpId(response.getId());
+        if (existing != null) {
+            StatusService.watched(existing, grade, date);
+        } else {
+            List<Date> dates = new ArrayList<>();
+            dates.add(date);
+            saveNewFilm(response, WATCHED, grade, dates, null);
+        }
+    }
+
+    private static void saveNewFilm(FilmResponse response, FilmStatus status, FilmGrade grade,
+                                    List<Date> dates, Date toWatchAddingDate) throws Exception {
+        Set<FilmGenre> genres = convertResponseGenresToEntity(response.getGenres());
+        Film film = new Film(
+                null,
+                response.getId(),
+                response.getPoster().getUrl(),
+                response.getName(),
+                response.getYear(),
+                grade,
+                status,
+                dates,
+                PosterState.NOT_LOADED,
+                response.getDescription(),
+                genres,
+                response.getMovieLength(),
+                toWatchAddingDate,
+                Type.getByResponseString(response.getType()),
+                false,
+                0,
+                0,
+                null
+        );
+        Film savedFilm = Dao.saveNewFilm(film);
+        PosterLoader.loadPosterBySavedUrl(savedFilm);
+        AdditionalInfoService.loadAdditionalInfo(film);
     }
 
     public static Set<FilmGenre> convertResponseGenresToEntity(List<GenreResponse> genreResponses) {
